@@ -8,7 +8,13 @@ const publishedDays = await getPublishedDays();
 const statusCopy = getStatusCopy(publishedDays.length);
 ---
 
-<BaseLayout title={SITE.title} description={SITE.description} canonicalPath="/">
+<BaseLayout
+  title={SITE.seoTitle}
+  description={SITE.description}
+  ogDescription={SITE.ogDescription}
+  canonicalPath="/"
+  includeRoadmapSchema={true}
+>
   <!-- Hero -->
   <section class="py-12 sm:py-20">
     <div class="container-editorial">

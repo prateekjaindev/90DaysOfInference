@@ -29,8 +29,11 @@ export interface AuthorConfig {
 
 export const SITE = {
   title: '90 Days of Inference',
+  seoTitle: '90 Days of Inference | LLM Serving for DevOps & SRE',
   description:
-    'A public learning log and free resource set on serving LLMs in production, written for DevOps, platform, and SRE engineers.',
+    'A public learning journey on serving LLMs in production for DevOps, platform, and SRE engineers. Covers KV cache, vLLM, SGLang, Kubernetes GPUs, scaling, and latency.',
+  ogDescription:
+    '90 days. 5 phases. Learn to serve LLMs in production from a DevOps perspective — tokens, KV cache, vLLM, SGLang, Kubernetes GPUs, observability, and scaling.',
   url: 'https://90daysofinference.com',
   ogImage: '/og-image.png',
   ogImageAlt: '90 Days of Inference — a 90-day grid tracking LLM inference in production',

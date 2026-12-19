@@ -13,15 +13,19 @@ import Footer from '../components/Footer.astro';
 interface Props {
   title?: string;
   description?: string;
+  ogDescription?: string;
   canonicalPath?: string;
   noindex?: boolean;
+  includeRoadmapSchema?: boolean;
 }
 
 const {
-  title = SITE.title,
+  title = SITE.seoTitle,
   description = SITE.description,
+  ogDescription = description,
   canonicalPath = '/',
   noindex = false,
+  includeRoadmapSchema = false,
 } = Astro.props;
 
 const canonicalUrl = new URL(canonicalPath, SITE.url).href;
@@ -33,27 +37,51 @@ const sameAs = [
   ...(SITE.social.linkedin ? [SITE.social.linkedin] : []),
 ];
 
+const graph: Record<string, unknown>[] = [
+  {
+    '@type': 'WebSite',
+    '@id': `${SITE.url}/#website`,
+    name: SITE.title,
+    url: `${SITE.url}/`,
+    sameAs: SITE.social.repo,
+    image: ogImageUrl,
+    description: SITE.description,
+    inLanguage: 'en',
+    author: {
+      '@id': `${SITE.url}/#person`,
+    },
+  },
+  {
+    '@type': 'Person',
+    '@id': `${SITE.url}/#person`,
+    name: SITE.author.name,
+    url: SITE.social.github,
+    sameAs,
+  },
+];
+
+if (includeRoadmapSchema) {
+  graph.push({
+    '@type': 'ItemList',
+    '@id': `${SITE.url}/#roadmap`,
+    name: `${SITE.title} Roadmap`,
+    description:
+      'Planned five-phase curriculum covering foundations, serving engines, production operations, scaling, and a capstone setup.',
+    numberOfItems: SITE.phases.length,
+    itemListOrder: 'https://schema.org/ItemListOrderAscending',
+    itemListElement: SITE.phases.map((phase) => ({
+      '@type': 'ListItem',
+      position: phase.number,
+      name: `Days ${phase.startDay}–${phase.endDay}: ${phase.title}`,
+      description: phase.topics.join(', '),
+      url: `${SITE.url}/#roadmap`,
+    })),
+  });
+}
+
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${SITE.url}/#website`,
-      name: SITE.title,
-      url: SITE.url,
-      description: SITE.description,
-      inLanguage: 'en',
-      author: {
-        '@id': `${SITE.url}/#person`,
-      },
-    },
-    {
-      '@type': 'Person',
-      '@id': `${SITE.url}/#person`,
-      name: SITE.author.name,
-      sameAs,
-    },
-  ],
+  '@graph': graph,
 };
 ---
 
@@ -80,11 +108,20 @@ const jsonLd = {
 
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={SITE.author.name} />
     <link rel="canonical" href={canonicalUrl} />
-    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="alternate" type="text/markdown" href={`${SITE.url}/llms.txt`} />
+    {noindex ? (
+      <meta name="robots" content="noindex, follow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
 
     <meta name="theme-color" content="#0e1110" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <link rel="sitemap" href="/sitemap-index.xml" />
 
     <!-- Open Graph -->
@@ -92,7 +129,7 @@ const jsonLd = {
     <meta property="og:site_name" content={SITE.title} />
     <meta property="og:locale" content={SITE.locale} />
     <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:type" content="image/png" />
@@ -102,9 +139,10 @@ const jsonLd = {
 
     <!-- X / Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content={SITE.author.xHandle} />
     <meta name="twitter:creator" content={SITE.author.xHandle} />
     <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
+    <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={SITE.ogImageAlt} />
 
