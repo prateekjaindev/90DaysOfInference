@@ -19,6 +19,9 @@ export default defineConfig({
       }),
     }),
   ],
+  markdown: {
+    shikiConfig: { theme: 'github-dark-high-contrast' },
+  },
   vite: {
     plugins: [tailwindcss()],
   },

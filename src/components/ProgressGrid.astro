@@ -106,12 +106,14 @@ const srSummary =
   </div>
 
   {totalPublished > 0 && (
-    <div class="sr-only">
-      <h3>Published days</h3>
+    <div class="mt-5 border-t border-[var(--border)] pt-3">
+      <h3 class="mono-label">Published days</h3>
       <ul>
         {publishedDays.map((entry) => (
           <li>
-            Day {entry.day}: {entry.title}
+            <a href={`/days/${entry.day}/`} class="inline-flex min-h-[44px] items-center">
+              Day {entry.day}: {entry.title}
+            </a>
           </li>
         ))}
       </ul>

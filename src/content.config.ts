@@ -11,7 +11,11 @@ const phaseEnum = z.enum([
 ]);
 
 const days = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/days' }),
+  loader: glob({
+    base: '.',
+    // drafts/ is a separate local repo, loaded only by `npm run dev`.
+    pattern: ['src/content/days/**/*.md', ...(import.meta.env.DEV ? ['drafts/days/**/*.md'] : [])],
+  }),
   schema: z.object({
     day: z.number().int().min(1).max(90),
     title: z.string().min(1),

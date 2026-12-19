@@ -31,7 +31,7 @@ export const GET: APIRoute = async () => {
           '',
           ...publishedDays.map(
             (entry) =>
-              `- Day ${entry.day}: ${entry.title} (${entry.publishedDate.toISOString().slice(0, 10)}) — ${entry.summary}`,
+              `- Day ${entry.day}: [${entry.title}](${SITE.url}/days/${entry.day}/) (${entry.publishedDate.toISOString().slice(0, 10)}) — ${entry.summary}`,
           ),
         ].join('\n')
       : [
