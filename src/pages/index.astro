@@ -6,14 +6,7 @@ import { getPublishedDays, padDay } from '../utils/days';
 
 const publishedDays = await getPublishedDays();
 const statusCopy = getStatusCopy(publishedDays.length);
-const firstDay = publishedDays[0];
 const latestDay = publishedDays.at(-1);
-const primaryButton =
-  'bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]';
-const secondaryButton =
-  'border border-[var(--border-strong)] bg-transparent text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--surface)]';
-const buttonBase =
-  'inline-flex min-h-[44px] items-center justify-center rounded-sm px-5 text-[0.95rem] font-medium no-underline transition-colors';
 ---
 
 <BaseLayout
@@ -44,24 +37,22 @@ const buttonBase =
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
-          {firstDay && (
-            <a href={`/days/${firstDay.day}/`} class:list={[buttonBase, primaryButton]}>
-              Start with Day {firstDay.day}
-            </a>
-          )}
           <a
             href={SITE.social.repo}
             rel="noopener noreferrer"
-            class:list={[buttonBase, firstDay ? secondaryButton : primaryButton]}
+            class="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[var(--accent)] px-5 text-[0.95rem] font-medium text-[var(--accent-ink)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
           >
             Star on GitHub
           </a>
-          <a href="#roadmap" class:list={[buttonBase, secondaryButton]}>
+          <a
+            href="#roadmap"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-transparent px-5 text-[0.95rem] font-medium text-[var(--text)] no-underline transition-colors hover:border-[var(--text)] hover:bg-[var(--surface)]"
+          >
             See the roadmap
           </a>
         </div>
 
-        {latestDay && latestDay !== firstDay && (
+        {latestDay && (
           <p class="mt-4 text-[0.98rem] text-[var(--text-muted)]">
             <a href={`/days/${latestDay.day}/`} class="inline-flex min-h-[44px] items-center underline decoration-[var(--border-strong)] transition-colors hover:decoration-[var(--accent)]">
               Latest: Day {latestDay.day}, {latestDay.title}
@@ -329,7 +320,7 @@ const buttonBase =
       </h2>
       <div class="max-w-[38rem]">
         <p class="font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold leading-[1.2] tracking-[-0.025em]">
-          {firstDay ? 'New lessons are on the way.' : 'Day 1 starts soon.'} Follow the updates on X or star the repository.
+          {latestDay ? 'New lessons are on the way.' : 'Day 1 starts soon.'} Follow the updates on X or star the repository.
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a

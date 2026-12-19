@@ -56,7 +56,7 @@ export const SITE = {
     initials: 'PJ',
     xHandle: '@prateekjain',
     bio: null,
-    photo: null,
+    photo: '/images/prateek.webp',
     photoAlt: 'Portrait of Prateek Jain',
   } satisfies AuthorConfig,
   phases: [
