@@ -51,14 +51,6 @@ const latestDay = publishedDays.at(-1);
             See the roadmap
           </a>
         </div>
-
-        {latestDay && (
-          <p class="mt-4 text-[0.98rem] text-[var(--text-muted)]">
-            <a href={`/days/${latestDay.day}/`} class="inline-flex min-h-[44px] items-center underline decoration-[var(--border-strong)] transition-colors hover:decoration-[var(--accent)]">
-              Latest: Day {latestDay.day}, {latestDay.title}
-            </a>
-          </p>
-        )}
       </div>
 
       <div class="mt-12 sm:mt-14">
