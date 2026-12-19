@@ -3,7 +3,7 @@
 A public learning journey and free resource set on serving LLMs in production, for DevOps, platform, and SRE engineers.
 
 - Site: https://90daysofinference.com
-- Built by: Prateek Jain ([X](https://x.com/PrateekJainDev) · [GitHub](https://github.com/prateekjaindev))
+- Built by: Prateek Jain ([X](https://x.com/prateekjain) · [GitHub](https://github.com/prateekjaindev) · [LinkedIn](https://www.linkedin.com/in/prateekjaindev/))
 
 ## Roadmap
 
