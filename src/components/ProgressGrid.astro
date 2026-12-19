@@ -1,0 +1,140 @@
+---
+import { SITE } from '../config/site';
+import { padDay, type PublishedDay } from '../utils/days';
+
+interface Props {
+  publishedDays: PublishedDay[];
+}
+
+const { publishedDays } = Astro.props;
+
+const dayMap = new Map<number, PublishedDay>();
+for (const entry of publishedDays) {
+  dayMap.set(entry.day, entry);
+}
+
+const phaseGroups = SITE.phases.map((phase) => {
+  const days = Array.from(
+    { length: phase.endDay - phase.startDay + 1 },
+    (_, i) => {
+      const dayNumber = phase.startDay + i;
+      return {
+        dayNumber,
+        entry: dayMap.get(dayNumber) ?? null,
+      };
+    },
+  );
+  const completedCount = days.filter((d) => d.entry !== null).length;
+  return {
+    ...phase,
+    days,
+    totalCount: days.length,
+    completedCount,
+  };
+});
+
+const totalPublished = publishedDays.length;
+
+const srSummaryParts = phaseGroups.map(
+  (p) => `${p.title} (Days ${p.startDay} to ${p.endDay}): ${p.completedCount} of ${p.totalCount} published`,
+);
+const srSummary =
+  totalPublished === 0
+    ? `Progress grid: 0 of ${SITE.totalDays} days published across ${phaseGroups.length} phases. All days are currently coming soon. ${srSummaryParts.join('; ')}.`
+    : `Progress grid: ${totalPublished} of ${SITE.totalDays} days published across ${phaseGroups.length} phases. ${srSummaryParts.join('; ')}.`;
+---
+
+<section
+  aria-labelledby="progress-grid-heading"
+  class="rounded-sm border border-[var(--border)] bg-[var(--bg)] p-4 sm:p-6"
+>
+  <h2 id="progress-grid-heading" class="sr-only">
+    90-day progress ledger
+  </h2>
+  <p class="sr-only">{srSummary}</p>
+
+  <div class="mb-5 flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] pb-3">
+    <span class="mono-label">90-day ledger</span>
+    <span class="font-mono text-[0.75rem] tabular-nums text-[var(--text-muted)]">
+      {totalPublished} / {SITE.totalDays} published
+    </span>
+  </div>
+
+  <div class="phase-ledger" aria-hidden="true">
+    {phaseGroups.map((phase) => (
+      <div class={`phase-group ${phase.columns === 1 ? 'phase-group--capstone' : ''}`}>
+        <div class="mb-2 flex flex-col gap-1 font-mono text-[0.7rem] leading-none text-[var(--text-muted)]">
+          <div class="flex items-baseline gap-1.5 whitespace-nowrap">
+            <span class="text-[var(--text)]">{phase.label}</span>
+            <span class={phase.columns === 1 ? 'phase-range--capstone' : ''}>
+              {padDay(phase.startDay)}–{padDay(phase.endDay)}
+            </span>
+          </div>
+          <span class="tabular-nums text-[var(--text-muted)]">
+            {phase.completedCount}/{phase.totalCount}
+          </span>
+        </div>
+
+        <div
+          class={`phase-cells ${phase.columns === 1 ? 'phase-cells--capstone' : ''}`}
+          style={`--phase-cols: ${phase.columns};`}
+        >
+          {phase.days.map(({ dayNumber, entry }) => {
+            const isAnchor = dayNumber === 1 || dayNumber === SITE.totalDays;
+            if (entry) {
+              return (
+                <div
+                  class="day-cell day-cell--published"
+                  title={`Day ${dayNumber}: ${entry.title}`}
+                >
+                  {padDay(dayNumber)}
+                </div>
+              );
+            }
+            return (
+              <div
+                class={`day-cell day-cell--empty ${isAnchor ? 'day-cell--anchor' : ''}`}
+                title={`Day ${dayNumber}: Coming soon`}
+              >
+                {isAnchor ? padDay(dayNumber) : ''}
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+
+  {totalPublished > 0 && (
+    <div class="sr-only">
+      <h3>Published days</h3>
+      <ul>
+        {publishedDays.map((entry) => (
+          <li>
+            Day {entry.day}: {entry.title}
+          </li>
+        ))}
+      </ul>
+    </div>
+  )}
+
+  <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3 font-mono text-[0.72rem] text-[var(--text-muted)]">
+    <div class="flex flex-wrap items-center gap-4">
+      <span class="inline-flex items-center gap-2">
+        <span
+          class="inline-block h-3 w-3 rounded-[2px] border border-[var(--border)] bg-[var(--surface)]"
+          aria-hidden="true"
+        ></span>
+        Coming soon
+      </span>
+      <span class="inline-flex items-center gap-2">
+        <span
+          class="inline-block h-3 w-3 rounded-[2px] border border-[var(--accent)] bg-[var(--accent)]"
+          aria-hidden="true"
+        ></span>
+        Published
+      </span>
+    </div>
+    <span class="text-[var(--text-muted)]">Grouped by phase</span>
+  </div>
+</section>

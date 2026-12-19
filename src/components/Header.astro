@@ -1,0 +1,58 @@
+---
+import { SITE } from '../config/site';
+import ThemeToggle from './ThemeToggle.astro';
+---
+
+<header class="border-b border-[var(--border)] bg-[var(--bg)]">
+  <div class="container-editorial py-3 sm:py-4">
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 sm:flex-nowrap">
+      <a
+        href="/"
+        class="inline-flex min-h-[44px] items-center gap-2.5 font-display text-[1rem] font-semibold tracking-[-0.02em] text-[var(--text)] no-underline hover:text-[var(--accent)] transition-colors"
+      >
+        <span
+          class="inline-grid h-5 w-5 grid-cols-2 gap-[2px]"
+          aria-hidden="true"
+        >
+          <span class="rounded-[1px] bg-[var(--accent)]"></span>
+          <span class="rounded-[1px] bg-[var(--border-strong)]"></span>
+          <span class="rounded-[1px] bg-[var(--border-strong)]"></span>
+          <span class="rounded-[1px] bg-[var(--border)]"></span>
+        </span>
+        <span>{SITE.title}</span>
+      </a>
+
+      <div class="sm:hidden">
+        <ThemeToggle />
+      </div>
+
+      <nav
+        aria-label="Primary"
+        class="flex w-full items-center gap-1 border-t border-[var(--border)] pt-2 sm:w-auto sm:gap-2 sm:border-t-0 sm:pt-0"
+      >
+        <a
+          href="/#roadmap"
+          class="inline-flex min-h-[44px] items-center px-2.5 font-mono text-[0.78rem] text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text)]"
+        >
+          Roadmap
+        </a>
+        <a
+          href="/#about"
+          class="inline-flex min-h-[44px] items-center px-2.5 font-mono text-[0.78rem] text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text)]"
+        >
+          About
+        </a>
+        <a
+          href={SITE.social.repo}
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] items-center px-2.5 font-mono text-[0.78rem] text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text)]"
+        >
+          GitHub
+        </a>
+        <div class="ml-1 hidden sm:block">
+          <ThemeToggle />
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>

@@ -1,0 +1,36 @@
+---
+import { SITE } from '../config/site';
+---
+
+<footer class="section-rule mt-20 py-10">
+  <div class="container-editorial flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-[0.9rem] text-[var(--text-muted)]">
+      Built in public by <span class="text-[var(--text)]">{SITE.author.name}</span>
+    </p>
+    <nav aria-label="Footer social links" class="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <a
+        href={SITE.social.github}
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-mono text-[0.78rem] text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text)]"
+      >
+        GitHub
+      </a>
+      <a
+        href={SITE.social.x}
+        rel="noopener noreferrer"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-mono text-[0.78rem] text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text)]"
+      >
+        X
+      </a>
+      {SITE.social.linkedin && (
+        <a
+          href={SITE.social.linkedin}
+          rel="noopener noreferrer"
+          class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center px-2 font-mono text-[0.78rem] text-[var(--text-muted)] no-underline transition-colors hover:text-[var(--text)]"
+        >
+          LinkedIn
+        </a>
+      )}
+    </nav>
+  </div>
+</footer>

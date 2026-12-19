@@ -1,0 +1,300 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProgressGrid from '../components/ProgressGrid.astro';
+import { SITE, getStatusCopy } from '../config/site';
+import { getPublishedDays, padDay } from '../utils/days';
+
+const publishedDays = await getPublishedDays();
+const statusCopy = getStatusCopy(publishedDays.length);
+---
+
+<BaseLayout title={SITE.title} description={SITE.description} canonicalPath="/">
+  <!-- Hero -->
+  <section class="py-12 sm:py-20">
+    <div class="container-editorial">
+      <div class="max-w-[44rem]">
+        <p class="inline-flex items-center gap-2.5 font-mono text-[0.78rem] text-[var(--text-muted)]">
+          <span
+            class="inline-block h-2 w-2 rounded-full bg-[var(--accent)]"
+            aria-hidden="true"
+          ></span>
+          <span>{statusCopy}</span>
+        </p>
+
+        <h1 class="mt-4 text-[clamp(2.35rem,6vw,4.15rem)] font-bold leading-[1.03] tracking-[-0.035em]">
+          {SITE.title}
+        </h1>
+
+        <p class="mt-5 max-w-[38rem] text-[1.125rem] leading-[1.6] text-[var(--text-muted)] sm:text-[1.25rem]">
+          {SITE.heroLine}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a
+            href={SITE.social.repo}
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[var(--accent)] px-5 text-[0.95rem] font-medium text-[var(--accent-ink)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            Star on GitHub
+          </a>
+          <a
+            href="#roadmap"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-transparent px-5 text-[0.95rem] font-medium text-[var(--text)] no-underline transition-colors hover:border-[var(--text)] hover:bg-[var(--surface)]"
+          >
+            See the roadmap
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 sm:mt-14">
+        <ProgressGrid publishedDays={publishedDays} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Why this exists -->
+  <section aria-labelledby="why-heading" class="section-rule py-14 sm:py-16">
+    <div class="container-editorial grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
+      <h2 id="why-heading" class="mono-label pt-1.5">
+        Why this exists
+      </h2>
+      <div class="max-w-[40rem] space-y-4 text-[1.0625rem] leading-[1.7] text-[var(--text)]">
+        <p>
+          Most LLM inference material is written for ML engineers and researchers.
+          It often assumes you live inside papers, CUDA kernels, and training loops.
+        </p>
+        <p class="text-[var(--text-muted)]">
+          This is for the people who keep services running. I am learning how inference
+          behaves under real traffic, sharing the notes as I go, and focusing on the
+          operational side of serving models in production.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Who it is for -->
+  <section aria-labelledby="audience-heading" class="section-rule py-14 sm:py-16">
+    <div class="container-editorial grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
+      <h2 id="audience-heading" class="mono-label pt-1.5">
+        Who it is for
+      </h2>
+      <div class="grid max-w-[44rem] gap-8 sm:grid-cols-2">
+        <div>
+          <h3 class="text-[1.125rem] font-semibold leading-[1.3]">
+            Built for ops-minded engineers
+          </h3>
+          <p class="mt-2.5 text-[0.98rem] leading-[1.65] text-[var(--text-muted)]">
+            DevOps, platform, and SRE engineers who want to understand how LLM
+            serving actually works in production.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-[1.125rem] font-semibold leading-[1.3]">
+            Helpful to know
+          </h3>
+          <ul class="mt-2.5 space-y-1.5 text-[0.98rem] leading-[1.6] text-[var(--text-muted)]">
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[0.62em] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+              <span>Linux and containers</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[0.62em] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+              <span>Basic Kubernetes</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="mt-[0.62em] h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true"></span>
+              <span>Some Python</span>
+            </li>
+          </ul>
+          <p class="mt-3 font-mono text-[0.78rem] text-[var(--text)]">
+            No ML background needed.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap -->
+  <section id="roadmap" aria-labelledby="roadmap-heading" class="section-rule scroll-mt-6 py-14 sm:py-16">
+    <div class="container-editorial grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
+      <h2 id="roadmap-heading" class="mono-label pt-1.5">
+        Roadmap
+      </h2>
+      <div>
+        <ol class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
+          {SITE.phases.map((phase) => {
+            const phasePublished = publishedDays.filter((d) => d.phase === phase.id).length;
+            const phaseTotal = phase.endDay - phase.startDay + 1;
+            const isComingSoon = phasePublished === 0;
+            return (
+              <li class="grid gap-3 py-6 sm:grid-cols-[8.5rem_1fr_auto] sm:items-start sm:gap-6">
+                <p class="font-mono text-[0.78rem] tabular-nums text-[var(--text-muted)] sm:pt-1">
+                  Days {padDay(phase.startDay)}–{padDay(phase.endDay)}
+                </p>
+
+                <div>
+                  <h3 class="text-[1.2rem] font-semibold leading-[1.3]">
+                    {phase.title}
+                  </h3>
+                  <p class="mt-2 text-[0.95rem] leading-[1.65] text-[var(--text-muted)]">
+                    {phase.topics.join(' · ')}
+                  </p>
+                </div>
+
+                <div class="sm:pt-0.5">
+                  {isComingSoon ? (
+                    <span class="inline-block rounded-sm border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[0.7rem] uppercase tracking-[0.05em] text-[var(--text-muted)]">
+                      Coming soon
+                    </span>
+                  ) : (
+                    <span class="inline-block rounded-sm border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-1 font-mono text-[0.7rem] tabular-nums text-[var(--text)]">
+                      {phasePublished} / {phaseTotal} live
+                    </span>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
+
+        <p class="mt-5 font-mono text-[0.78rem] text-[var(--text-muted)]">
+          Note: this roadmap may change as I learn.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- What each day will include -->
+  <section aria-labelledby="format-heading" class="section-rule py-14 sm:py-16">
+    <div class="container-editorial grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
+      <h2 id="format-heading" class="mono-label pt-1.5">
+        Each day
+      </h2>
+      <div>
+        <p class="max-w-[38rem] text-[1.0625rem] leading-[1.65] text-[var(--text-muted)]">
+          When lessons start going live, each entry will follow the same short format.
+        </p>
+        <ol class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {SITE.dailyStructure.map((item) => (
+            <li class="border-t border-[var(--border)] pt-4">
+              <span class="font-mono text-[0.75rem] text-[var(--accent)]">
+                {item.index}
+              </span>
+              <h3 class="mt-1.5 text-[1.0625rem] font-semibold leading-[1.3]">
+                {item.title}
+              </h3>
+              <p class="mt-1.5 text-[0.95rem] leading-[1.6] text-[var(--text-muted)]">
+                {item.description}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Prateek -->
+  <section id="about" aria-labelledby="about-heading" class="section-rule scroll-mt-6 py-14 sm:py-16">
+    <div class="container-editorial grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
+      <h2 id="about-heading" class="mono-label pt-1.5">
+        About
+      </h2>
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
+        <div class="shrink-0">
+          {SITE.author.photo ? (
+            <img
+              src={SITE.author.photo}
+              alt={SITE.author.photoAlt}
+              width="88"
+              height="88"
+              loading="lazy"
+              class="h-[88px] w-[88px] rounded-sm border border-[var(--border-strong)] object-cover"
+            />
+          ) : (
+            <div
+              class="flex h-[88px] w-[88px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-[var(--surface)] font-display text-[1.5rem] font-semibold tracking-[-0.03em] text-[var(--text)]"
+              role="img"
+              aria-label={`Initials for ${SITE.author.name}`}
+            >
+              {SITE.author.initials}
+            </div>
+          )}
+        </div>
+
+        <div class="max-w-[36rem]">
+          <h3 class="text-[1.35rem] font-semibold leading-[1.25]">
+            {SITE.author.name}
+          </h3>
+
+          {SITE.author.bio ? (
+            <p class="mt-3 text-[1.02rem] leading-[1.7] text-[var(--text-muted)]">
+              {SITE.author.bio}
+            </p>
+          ) : (
+            <p class="mt-3 text-[1.02rem] leading-[1.7] text-[var(--text-muted)]">
+              I am building 90 Days of Inference in public and writing down what I learn
+              about serving LLMs in production. Full bio coming soon.
+            </p>
+          )}
+
+          <div class="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
+            <a
+              href={SITE.social.x}
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center font-mono text-[0.82rem] text-[var(--text)] underline decoration-[var(--border-strong)] transition-colors hover:decoration-[var(--accent)]"
+            >
+              X ({SITE.author.xHandle})
+            </a>
+            <a
+              href={SITE.social.github}
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center font-mono text-[0.82rem] text-[var(--text)] underline decoration-[var(--border-strong)] transition-colors hover:decoration-[var(--accent)]"
+            >
+              GitHub
+            </a>
+            {SITE.social.linkedin && (
+              <a
+                href={SITE.social.linkedin}
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center font-mono text-[0.82rem] text-[var(--text)] underline decoration-[var(--border-strong)] transition-colors hover:decoration-[var(--accent)]"
+              >
+                LinkedIn
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Closing CTA -->
+  <section aria-labelledby="cta-heading" class="section-rule py-14 sm:py-16">
+    <div class="container-editorial grid gap-6 md:grid-cols-[12rem_1fr] md:gap-12">
+      <h2 id="cta-heading" class="mono-label pt-1.5">
+        Follow along
+      </h2>
+      <div class="max-w-[38rem]">
+        <p class="font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold leading-[1.2] tracking-[-0.025em]">
+          Day 1 starts soon. Follow the updates on X or star the repository.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <a
+            href={SITE.social.x}
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[var(--accent)] px-5 text-[0.95rem] font-medium text-[var(--accent-ink)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
+          >
+            Follow on X
+          </a>
+          <a
+            href={SITE.social.repo}
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-transparent px-5 text-[0.95rem] font-medium text-[var(--text)] no-underline transition-colors hover:border-[var(--text)] hover:bg-[var(--surface)]"
+          >
+            Star the repo
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
