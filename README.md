@@ -86,4 +86,5 @@ GitHub Actions (`.github/workflows/ci.yml`) runs `npm run check` and `npm run bu
 
 ## Licence
 
-Not chosen yet.
+- Code: [MIT](LICENSE)
+- Lessons and other content in `src/content/`: [CC BY 4.0](src/content/LICENSE). Share and adapt them with credit to Prateek Jain.

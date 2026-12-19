@@ -48,7 +48,7 @@ export const GET: APIRoute = async () => {
     `Source repository: ${SITE.social.repo}`,
     `Author: ${SITE.author.name}`,
     `Status: ${statusCopy}`,
-    'Licence: Not chosen yet',
+    'Licence: MIT for code, CC BY 4.0 for lessons and content',
     '',
     '## Who it is for',
     '',
