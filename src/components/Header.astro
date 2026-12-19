@@ -10,15 +10,28 @@ import ThemeToggle from './ThemeToggle.astro';
         href="/"
         class="inline-flex min-h-[44px] items-center gap-2.5 font-display text-[1rem] font-semibold tracking-[-0.02em] text-[var(--text)] no-underline hover:text-[var(--accent)] transition-colors"
       >
-        <span
-          class="inline-grid h-5 w-5 grid-cols-2 gap-[2px]"
+        <svg
+          class="h-6 w-6 shrink-0"
+          viewBox="0 0 32 32"
+          fill="none"
           aria-hidden="true"
         >
-          <span class="rounded-[1px] bg-[var(--accent)]"></span>
-          <span class="rounded-[1px] bg-[var(--border-strong)]"></span>
-          <span class="rounded-[1px] bg-[var(--border-strong)]"></span>
-          <span class="rounded-[1px] bg-[var(--border)]"></span>
-        </span>
+          <rect
+            x="2.5"
+            y="2.5"
+            width="27"
+            height="27"
+            rx="4.5"
+            stroke="var(--accent)"
+            stroke-width="2.2"
+          />
+          <rect x="22.8" y="5.6" width="3.2" height="3.2" rx="0.7" fill="var(--accent)" />
+          <g stroke="var(--text)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7.4" y="11.4" width="6.4" height="5.8" rx="2.4" />
+            <path d="M13.8 14.3V20a2.4 2.4 0 0 1-2.4 2.4H8.6" />
+            <rect x="17.8" y="11.4" width="6.6" height="11" rx="2.9" />
+          </g>
+        </svg>
         <span>{SITE.title}</span>
       </a>
 
