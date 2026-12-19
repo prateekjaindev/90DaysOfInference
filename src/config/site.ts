@@ -55,7 +55,7 @@ export const SITE = {
     name: 'Prateek Jain',
     initials: 'PJ',
     xHandle: '@prateekjain',
-    bio: null,
+    bio: "I'm a DevSecOps Architect with 7+ years of experience in cloud, Kubernetes and CI/CD. I'm learning LLM inference because I want to understand how to run these models in production, and I'm sharing what I learn here.",
     photo: '/images/prateek.webp',
     photoAlt: 'Portrait of Prateek Jain',
   } satisfies AuthorConfig,
