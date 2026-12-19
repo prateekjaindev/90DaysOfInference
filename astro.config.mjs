@@ -1,6 +1,8 @@
 import { defineConfig } from 'astro/config';
-import sitemap from '@astrojs/sitemap';
+import sitemap, { ChangeFreqEnum } from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
+
+const buildDate = new Date();
 
 export default defineConfig({
   site: 'https://90daysofinference.com',
@@ -9,6 +11,12 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.endsWith('/404/'),
+      serialize: (item) => ({
+        ...item,
+        lastmod: buildDate.toISOString(),
+        changefreq: ChangeFreqEnum.WEEKLY,
+        priority: item.url === 'https://90daysofinference.com/' ? 1.0 : 0.8,
+      }),
     }),
   ],
   vite: {

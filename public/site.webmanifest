@@ -1,0 +1,21 @@
+{
+  "name": "90 Days of Inference",
+  "short_name": "90 Days",
+  "description": "Learn to serve LLMs in production, from a DevOps engineer's point of view.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#0e1110",
+  "theme_color": "#0e1110",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}
