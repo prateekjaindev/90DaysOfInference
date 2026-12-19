@@ -46,13 +46,13 @@ export const SITE = {
   social: {
     github: 'https://github.com/prateekjaindev',
     repo: 'https://github.com/prateekjaindev/90DaysOfInference',
-    x: 'https://x.com/PrateekJainDev',
-    linkedin: null,
+    x: 'https://x.com/prateekjain',
+    linkedin: 'https://www.linkedin.com/in/prateekjaindev/',
   } satisfies SocialLinks,
   author: {
     name: 'Prateek Jain',
     initials: 'PJ',
-    xHandle: '@PrateekJainDev',
+    xHandle: '@prateekjain',
     bio: null,
     photo: null,
     photoAlt: 'Portrait of Prateek Jain',
