@@ -10,6 +10,7 @@ export const GET: APIRoute = async () => {
     `- GitHub: ${SITE.social.github}`,
     `- X: ${SITE.social.x}`,
     ...(SITE.social.linkedin ? [`- LinkedIn: ${SITE.social.linkedin}`] : []),
+    `- Email: ${SITE.social.email}`,
   ].join('\n');
 
   const roadmapLines = SITE.phases

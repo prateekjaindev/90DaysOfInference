@@ -14,6 +14,7 @@ export interface SocialLinks {
   repo: string;
   x: string;
   linkedin: string | null;
+  email: string;
 }
 
 export interface AuthorConfig {
@@ -48,6 +49,7 @@ export const SITE = {
     repo: 'https://github.com/prateekjaindev/90DaysOfInference',
     x: 'https://x.com/prateekjain',
     linkedin: 'https://www.linkedin.com/in/prateekjaindev/',
+    email: 'hello@prateekjain.dev',
   } satisfies SocialLinks,
   author: {
     name: 'Prateek Jain',
