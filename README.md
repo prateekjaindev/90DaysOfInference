@@ -73,13 +73,16 @@ The hero status line (`Day X of 90.`) and the 90-cell progress ledger update aut
 
 This project deploys to Vercel as a fully static Astro site (no Vercel adapter or serverless functions).
 
+- Branches:
+  - `main` — production (`https://90daysofinference.com`)
+  - `dev` — staging/preview (Vercel preview URL)
 - Framework preset: `Astro`
 - Build command: `npm run build`
 - Output directory: `dist`
 - Node version: pinned via `.nvmrc` (`22.23.4`) and `package.json` `engines`
 - Security headers: configured in [`vercel.json`](vercel.json)
 
-GitHub Actions (`.github/workflows/ci.yml`) runs `npm run check` and `npm run build` on pull requests and pushes to `main`.
+GitHub Actions (`.github/workflows/ci.yml`) runs `npm run check` and `npm run build` on pull requests and pushes to `main` and `dev`.
 
 ## Licence
 
