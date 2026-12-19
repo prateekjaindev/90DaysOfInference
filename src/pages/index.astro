@@ -6,6 +6,14 @@ import { getPublishedDays, padDay } from '../utils/days';
 
 const publishedDays = await getPublishedDays();
 const statusCopy = getStatusCopy(publishedDays.length);
+const firstDay = publishedDays[0];
+const latestDay = publishedDays.at(-1);
+const primaryButton =
+  'bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]';
+const secondaryButton =
+  'border border-[var(--border-strong)] bg-transparent text-[var(--text)] hover:border-[var(--text)] hover:bg-[var(--surface)]';
+const buttonBase =
+  'inline-flex min-h-[44px] items-center justify-center rounded-sm px-5 text-[0.95rem] font-medium no-underline transition-colors';
 ---
 
 <BaseLayout
@@ -36,20 +44,30 @@ const statusCopy = getStatusCopy(publishedDays.length);
         </p>
 
         <div class="mt-8 flex flex-wrap items-center gap-3">
+          {firstDay && (
+            <a href={`/days/${firstDay.day}/`} class:list={[buttonBase, primaryButton]}>
+              Start with Day {firstDay.day}
+            </a>
+          )}
           <a
             href={SITE.social.repo}
             rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-sm bg-[var(--accent)] px-5 text-[0.95rem] font-medium text-[var(--accent-ink)] no-underline transition-colors hover:bg-[var(--accent-hover)]"
+            class:list={[buttonBase, firstDay ? secondaryButton : primaryButton]}
           >
             Star on GitHub
           </a>
-          <a
-            href="#roadmap"
-            class="inline-flex min-h-[44px] items-center justify-center rounded-sm border border-[var(--border-strong)] bg-transparent px-5 text-[0.95rem] font-medium text-[var(--text)] no-underline transition-colors hover:border-[var(--text)] hover:bg-[var(--surface)]"
-          >
+          <a href="#roadmap" class:list={[buttonBase, secondaryButton]}>
             See the roadmap
           </a>
         </div>
+
+        {latestDay && latestDay !== firstDay && (
+          <p class="mt-4 text-[0.98rem] text-[var(--text-muted)]">
+            <a href={`/days/${latestDay.day}/`} class="inline-flex min-h-[44px] items-center underline decoration-[var(--border-strong)] transition-colors hover:decoration-[var(--accent)]">
+              Latest: Day {latestDay.day}, {latestDay.title}
+            </a>
+          </p>
+        )}
       </div>
 
       <div class="mt-12 sm:mt-14">
@@ -130,7 +148,8 @@ const statusCopy = getStatusCopy(publishedDays.length);
       <div>
         <ol class="divide-y divide-[var(--border)] border-y border-[var(--border)]">
           {SITE.phases.map((phase) => {
-            const phasePublished = publishedDays.filter((d) => d.phase === phase.id).length;
+            const phaseDays = publishedDays.filter((d) => d.phase === phase.id);
+            const phasePublished = phaseDays.length;
             const phaseTotal = phase.endDay - phase.startDay + 1;
             const isComingSoon = phasePublished === 0;
             return (
@@ -146,6 +165,28 @@ const statusCopy = getStatusCopy(publishedDays.length);
                   <p class="mt-2 text-[0.95rem] leading-[1.65] text-[var(--text-muted)]">
                     {phase.topics.join(' · ')}
                   </p>
+                  {phasePublished > 0 && (
+                    <details class="mt-3" open={phase.id === latestDay?.phase}>
+                      <summary class="min-h-[44px] w-fit cursor-pointer py-2.5 font-mono text-[0.82rem]">
+                        {phase.title} lessons
+                      </summary>
+                      <ol>
+                        {phaseDays.map((d) => (
+                          <li>
+                            <a
+                              href={`/days/${d.day}/`}
+                              class="flex min-h-[44px] items-baseline gap-4 py-2.5 leading-[1.5] no-underline hover:underline"
+                            >
+                              <span class="shrink-0 font-mono text-[0.78rem] tabular-nums text-[var(--text-muted)]">
+                                Day {padDay(d.day)}
+                              </span>
+                              <span>{d.title}</span>
+                            </a>
+                          </li>
+                        ))}
+                      </ol>
+                    </details>
+                  )}
                 </div>
 
                 <div class="sm:pt-0.5">
@@ -179,7 +220,7 @@ const statusCopy = getStatusCopy(publishedDays.length);
       </h2>
       <div>
         <p class="max-w-[38rem] text-[1.0625rem] leading-[1.65] text-[var(--text-muted)]">
-          When lessons start going live, each entry will follow the same short format.
+          Every lesson will follow the same short format.
         </p>
         <ol class="mt-6 grid gap-x-10 gap-y-6 sm:grid-cols-2">
           {SITE.dailyStructure.map((item) => (
@@ -288,7 +329,7 @@ const statusCopy = getStatusCopy(publishedDays.length);
       </h2>
       <div class="max-w-[38rem]">
         <p class="font-display text-[clamp(1.5rem,3vw,2rem)] font-semibold leading-[1.2] tracking-[-0.025em]">
-          Day 1 starts soon. Follow the updates on X or star the repository.
+          {firstDay ? 'New lessons are on the way.' : 'Day 1 starts soon.'} Follow the updates on X or star the repository.
         </p>
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a

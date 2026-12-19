@@ -60,6 +60,7 @@ const srSummary =
     </span>
   </div>
 
+  {/* Mouse and touch shortcut. Keyboard and screen readers get the same links in the roadmap. */}
   <div class="phase-ledger" aria-hidden="true">
     {phaseGroups.map((phase) => (
       <div class={`phase-group ${phase.columns === 1 ? 'phase-group--capstone' : ''}`}>
@@ -83,12 +84,14 @@ const srSummary =
             const isAnchor = dayNumber === 1 || dayNumber === SITE.totalDays;
             if (entry) {
               return (
-                <div
-                  class="day-cell day-cell--published"
+                <a
+                  href={`/days/${dayNumber}/`}
+                  tabindex="-1"
+                  class="day-cell day-cell--published no-underline"
                   title={`Day ${dayNumber}: ${entry.title}`}
                 >
                   {padDay(dayNumber)}
-                </div>
+                </a>
               );
             }
             return (
@@ -104,21 +107,6 @@ const srSummary =
       </div>
     ))}
   </div>
-
-  {totalPublished > 0 && (
-    <div class="mt-5 border-t border-[var(--border)] pt-3">
-      <h3 class="mono-label">Published days</h3>
-      <ul>
-        {publishedDays.map((entry) => (
-          <li>
-            <a href={`/days/${entry.day}/`} class="inline-flex min-h-[44px] items-center">
-              Day {entry.day}: {entry.title}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )}
 
   <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-3 font-mono text-[0.72rem] text-[var(--text-muted)]">
     <div class="flex flex-wrap items-center gap-4">

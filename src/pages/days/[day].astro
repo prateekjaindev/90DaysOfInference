@@ -6,14 +6,19 @@ import { getPublishedDays, padDay, type PublishedDay } from '../../utils/days';
 
 export async function getStaticPaths() {
   const days = await getPublishedDays();
-  return days.map((day) => ({ params: { day: String(day.day) }, props: { day } }));
+  return days.map((day, i) => ({
+    params: { day: String(day.day) },
+    props: { day, previous: days[i - 1], next: days[i + 1] },
+  }));
 }
 
 interface Props {
   day: PublishedDay;
+  previous?: PublishedDay;
+  next?: PublishedDay;
 }
 
-const { day } = Astro.props;
+const { day, previous, next } = Astro.props;
 const phase = SITE.phases.find((p) => p.id === day.phase);
 const { Content } = await render(day.entry);
 ---
@@ -37,5 +42,20 @@ const { Content } = await render(day.entry);
     <div class="lesson mt-10">
       <Content />
     </div>
+    <nav aria-label="Lessons" class="mt-14 grid max-w-[42rem] gap-x-8 border-t border-[var(--border)] pt-4 sm:grid-cols-2">
+      {previous && (
+        <a href={`/days/${previous.day}/`} rel="prev" class="py-3 no-underline hover:underline">
+          <span class="mono-label block">Previous · Day {padDay(previous.day)}</span>
+          {previous.title}
+        </a>
+      )}
+      {next && (
+        <a href={`/days/${next.day}/`} rel="next" class="py-3 no-underline hover:underline sm:col-start-2 sm:text-right">
+          <span class="mono-label block">Next · Day {padDay(next.day)}</span>
+          {next.title}
+        </a>
+      )}
+      <a href="/#roadmap" class="inline-flex min-h-[44px] w-fit items-center underline decoration-[var(--border-strong)] transition-colors hover:decoration-[var(--accent)] sm:col-span-2">All days</a>
+    </nav>
   </article>
 </BaseLayout>
